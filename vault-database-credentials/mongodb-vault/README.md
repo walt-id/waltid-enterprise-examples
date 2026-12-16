@@ -9,6 +9,7 @@ From the examples repository root:
 
 ~~~bash
 export DEMO_MODE=dynamic
+export DEMO_API_PORT=${DEMO_API_PORT:-17503}
 ./vault-database-credentials/prepare.sh mongodb "$DEMO_MODE"
 cd vault-database-credentials/mongodb-vault
 docker compose up -d
@@ -27,6 +28,11 @@ to access Vault over loopback HTTP.
 
 Run `docker compose down --volumes` from the same directory to remove the local
 containers and database volumes.
+
+Follow [manual verification](../README.md#verify-rotation-manually) to seed a
+synthetic account, authenticate, and read/write through a rotation. It includes
+the operator command to trigger a static rotation. The local scoped Vault token
+lasts four hours; see [token recovery](../README.md#local-vault-token-lifetime).
 
 ## Database and Vault setup
 

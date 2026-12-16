@@ -31,7 +31,7 @@ for file in development.waltlicense holder-key.json issuer-public.jwk network-fe
     cp "$source_dir/dev-license/$file" "$state/dev-license/"
 done
 cp "$example/config/_features.conf" "$state/dev-license/"
-files=(vault-db-password vault-root-token dev-mode-token)
+files=(vault-db-password vault-root-token dev-mode-token example-account-password)
 if [[ "$backend" == postgres ]]; then
     files+=(postgres-password)
 else
@@ -44,6 +44,7 @@ for file in "${files[@]}"; do
 done
 
 printf 'tokens = {}\n' > "$state/dev-license/superadmin-registration.conf"
-printf 'accessToken = "%s"\n' "$(cat "$state/dev-mode-token")" \
+printf 'accessToken = "%s"\nexampleAccountPassword = "%s"\n' \
+    "$(cat "$state/dev-mode-token")" "$(cat "$state/example-account-password")" \
     > "$state/dev-license/dev-mode-access.conf"
 printf 'Prepared local %s configuration for the %s Vault role.\n' "$backend" "$mode"
