@@ -48,5 +48,10 @@ and refresh that file using their chosen Vault authentication mechanism.
 
 Superseded clients can drain operations and sessions until the earlier of
 `maxDrainSeconds` (default 30) and dynamic lease expiry. Active subscriptions fail
-and the old client closes at that deadline. Token providers must preserve
-overlapping validity until all API replicas have adopted replacement credentials.
+and the old client closes at that deadline.
+
+For a planned Vault token rollover, first confirm that every API replica has
+activated credentials issued through the new token. Keep the old token valid
+until operations and transactions using the old client finish or reach the
+earlier of their drain deadline and lease expiry. Then revoke the old token.
+Emergency revocation can interrupt that work immediately.

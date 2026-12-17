@@ -46,5 +46,10 @@ file through the chosen Vault authentication mechanism in a deployment.
 
 Superseded dynamic leases expire in Vault. Borrowed connections drain until the
 earlier of `maxDrainSeconds` (default 30) and lease expiry. Connections still
-borrowed at that deadline are aborted. Token providers must preserve overlapping
-validity until all API replicas have adopted replacement credentials.
+borrowed at that deadline are aborted.
+
+For a planned Vault token rollover, first confirm that every API replica has
+activated credentials issued through the new token. Keep the old token valid
+until transactions using the old login finish or reach the earlier of their
+drain deadline and lease expiry. Then revoke the old token. Emergency revocation
+can disconnect a session immediately and roll back its uncommitted work.
