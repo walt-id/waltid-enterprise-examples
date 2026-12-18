@@ -118,8 +118,8 @@ authentication and renewal belong to an external issuer.
 The configurations use local development licensing and Vault development mode.
 Production Vault authentication, token renewal and TLS configuration belong to
 the deployment. Deployment guidance is available in the
-[Enterprise quickstart guide preview](https://github.com/walt-id/waltid-enterprise-quickstart/blob/codex/vault-database-credentials/VAULT-DATABASES.md)
+[Enterprise Quickstart guide](https://github.com/walt-id/waltid-enterprise-quickstart/blob/main/VAULT-DATABASES.md)
 and the
-[Vault credential runbook preview](https://github.com/walt-id/waltid-docs/blob/codex/vault-database-credentials/src/content/3.enterprise-stack/3.setup/2.deployment/7.vault-database-credentials.md).
-These are prerelease previews. Released documentation and stable Quickstart links
-will replace them when the feature is published.
+[Vault credential runbook](https://github.com/walt-id/waltid-docs/blob/main/src/content/3.enterprise-stack/3.setup/2.deployment/7.vault-database-credentials.md).
+Use a development build containing the Vault credential provider until a released
+Enterprise version includes it.
